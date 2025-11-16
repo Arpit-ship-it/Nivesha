@@ -1,0 +1,319 @@
+<html>
+<head>
+    <title>Dashboard</title>
+   
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+        }
+        .sidebar {
+            width: 30%;
+            background-color: #f5f5f5;
+            padding: 10px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+        .content {
+            width: 70%;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+        .header .nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .header .nav a {
+            text-decoration: none;
+            color: black;
+            font-size: 16px;
+        }
+        .header .nav a.active {
+            background-color: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .header .user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .header .user i {
+            font-size: 20px;
+        }
+        .header .user span {
+            font-size: 16px;
+        }
+        .search-bar {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #e0d7e9;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .search-bar input {
+            border: none;
+            background: none;
+            outline: none;
+            flex: 1;
+            padding: 5px;
+        }
+        .search-bar i {
+            font-size: 20px;
+            color: #888;
+        }
+        .stock-list {
+            margin-top: 20px;
+        }
+        .stock-list table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .stock-list th, .stock-list td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .stock-list th {
+            text-align: left;
+        }
+        .stock-list td {
+            text-align: right;
+        }
+        .stock-list td:first-child {
+            text-align: left;
+        }
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .pagination .page-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        .pagination button {
+            background-color: #ddd;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .pagination button.active {
+            background-color: #007bff;
+            color: white;
+        }
+        .dashboard {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .dashboard h1 {
+            font-size: 36px;
+            margin: 0;
+        }
+        .dashboard .balance {
+            display: flex;
+            gap: 20px;
+        }
+        .balance-item {
+            text-align: center;
+        }
+        .balance-item h2 {
+            font-size: 48px;
+            margin: 0;
+        }
+        .balance-item p {
+            margin: 0;
+            color: #888;
+        }
+        .balance-item .value {
+            color: green;
+        }
+        .chart {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .chart h2 {
+            margin: 0 0 20px 0;
+        }
+        .positions {
+            text-align: right;
+            color: #007bff;
+            cursor: pointer;
+        }
+        .logo div {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <div id="nifty-data-id">
+                NIFTY50
+                <span style="color: green;">101214.20</span>
+                <span style="text-align: right;">0.27%</span>
+            </div>
+            <div id="sensex-data-id">
+                SENSEX
+                <span style="color: green;">32998.68</span>
+                <span style="text-align: right;">0.23%</span>
+            </div>
+        </div>
+        <div class="search-bar">
+            <i class="fas fa-bars"></i>
+            <input placeholder="Search eg. Mcx gold, infy bse, nifty fut" type="text"/>
+            <i class="fas fa-search"></i>
+        </div>
+        <div class="stock-list">
+            <table id="stock-list-table">
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <div class="page-buttons">
+                <button class="active">1</button>
+                <button>2</button>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="header">
+            <div class="nav">
+                <a class="active" href="#">Dashboard</a>
+                <a href="Orders.html">Orders</a>
+                <a href="holdings.html">Holdings</a>
+                <a href="position.html">Positions</a>
+                <a href="funds.html">Funds</a>
+            </div>
+            <div class="user">
+                <i class="fas fa-bell"></i>
+                <i class="fas fa-user"></i>
+                <a href="HomePage.html"><span>Name</span></a>
+            </div>
+        </div>
+        <div class="dashboard">
+            <h1>Hi,Nayyum</h1>
+            <div class="balance">
+                <div class="balance-item">
+                    <h2>0</h2>
+                    <p>Equity</p>
+                    <p>Available balance</p>
+                </div>
+                <div class="balance-item">
+                    <h2>0</h2>
+                    <p>Margins used</p>
+                    <p>Account value</p>
+                </div>
+                <div class="balance-item">
+                    <h2 class="value">0</h2>
+                    <p>Holdings (0)</p>
+                    <p>P&amp;L</p>
+                </div>
+            </div>
+        </div>
+        <div class="chart">
+            <h2>Market Overview</h2>
+            
+            <a href="https://in.tradingview.com/symbols/TOTAL/?exchange=CRYPTOCAP">
+               <img src="charts.png" alt="chart Image" width="800" height="400">
+            </a>
+        <div class="positions">Positions</div>
+    </div>
+
+    <script>
+        /**
+         * Class to manage and display market data components like indices and stock lists.
+         */
+        class MarketData {
+            constructor(niftyElementId, sensexElementId, stockTableId) {
+                this.niftyElement = document.getElementById(niftyElementId);
+                this.sensexElement = document.getElementById(sensexElementId);
+                // Target the tbody to inject rows
+                this.stockTableBody = document.getElementById(stockTableId).querySelector('tbody'); 
+            }
+
+            // Method to update the main indices (NIFTY50 and SENSEX)
+            updateIndices(niftyValue, niftyChange, sensexValue, sensexChange) {
+                const niftyColor = niftyChange >= 0 ? 'green' : 'red';
+                const sensexColor = sensexChange >= 0 ? 'green' : 'red';
+
+                this.niftyElement.innerHTML = `
+                    NIFTY50 
+                    <span style="color: ${niftyColor};">${niftyValue.toFixed(2)}</span>
+                    <span style="text-align: right; color: ${niftyColor};">${niftyChange.toFixed(2)}%</span>
+                `;
+                
+                this.sensexElement.innerHTML = `
+                    SENSEX 
+                    <span style="color: ${sensexColor};">${sensexValue.toFixed(2)}</span>
+                    <span style="text-align: right; color: ${sensexColor};">${sensexChange.toFixed(2)}%</span>
+                `;
+            }
+
+            // Method to dynamically generate the stock list rows
+            renderStockList(stocks) {
+                let html = '';
+                stocks.forEach(stock => {
+                    const color = stock.change > 0 ? 'green' : 'red';
+                    html += `
+                        <tr>
+                            <th>${stock.symbol}</th>
+                            <td style="color: ${color};">${stock.change.toFixed(2)}%</td>
+                            <td class="value" style="color: ${color};">${stock.value.toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+                this.stockTableBody.innerHTML = html;
+            }
+        }
+
+        // 1. Dummy Data (Replace with real data source if available)
+        const currentNiftyValue = 101214.20;
+        const currentNiftyChange = 0.27;
+        const currentSensexValue = 32998.68;
+        const currentSensexChange = 0.23;
+        
+        const liveStocks = [
+            { symbol: 'INFY', change: 1.29, value: 1161.55 },
+            { symbol: 'GMRINFRA', change: 1.14, value: 17.55 },
+            { symbol: 'SBIN', change: 0.50, value: 249.20 },
+            { symbol: 'GTPL', change: 0.07, value: 136.00 },
+            { symbol: 'CANIBK', change: -1.29, value: 252.60 }, // Example of a negative change
+            { symbol: 'NMDC', change: 0.25, value: 118.20 },
+        ];
+
+        // 2. Instantiate the class and run the rendering methods
+        document.addEventListener('DOMContentLoaded', () => {
+            const marketDisplay = new MarketData('nifty-data-id', 'sensex-data-id', 'stock-list-table');
+            
+            // Update Indices
+            marketDisplay.updateIndices(
+                currentNiftyValue, currentNiftyChange, 
+                currentSensexValue, currentSensexChange
+            ); 
+            
+            // Render Stock List
+            marketDisplay.renderStockList(liveStocks);
+        });
+    </script>
+</body>
+</html>

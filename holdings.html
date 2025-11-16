@@ -1,0 +1,104 @@
+<html></html>
+<head>
+    <title>DEMAT Holdings</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .navbar img {
+            height: 50px;
+        }
+        .navbar a {
+            margin-left: 80px;
+            text-decoration: none;
+            color: #000;
+            font-size: 16px;
+        }
+        .navbar a.active {
+            background-color: #007bff;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .navbar .user-info {
+            display: flex;
+            align-items: center;
+        }
+        .navbar .user-info i {
+            margin-right: 5px;
+        }
+        .content {
+            margin-top: 100px;
+        }
+        .content img {
+            width: 100px;
+            height: 100px;
+        }
+        .content p {
+            color: #888;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        .content button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .no-link {
+            background-color: #007bff; /* Blue color */
+            color: white; /* Text color */
+            padding: 1px 5px; /* Increase padding for size */
+            font-size: 22px; /* Increase font size */
+            border: none; 
+            text-decoration: none;
+    border-radius: 5px; /* Optional: Rounded corners */
+    cursor: pointer;
+    transition: background-color 0.3s ease; 
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <img src="C:\Users\arpit\OneDrive\Desktop\Nivesha\Nivesha-main\Screenshot 2025-09-25 090343.png" alt="Company Logo">
+        <div>
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="Orders.html">Orders</a>
+            <a href="holdings.html" class="active">Holding</a>
+            <a href="position.html">Positons</a>
+            <a href="funds.html">Funds</a>
+        </div>
+        <div class="right-icons">
+            <i class="fas fa-bell"></i>
+            <i class="fas fa-user"></i>
+            <a href="#">Arpit</a>
+        </div>
+    </div>
+    <div class="content">
+        <img src="C:\Users\arpit\OneDrive\Desktop\Nivesha\Nivesha-main\Screenshot 2025-09-13 133056.png" alt="Briefcase Icon">
+        <p>We don’t have any stocks in your DEMAT yet.<br>Get started with absolutely free equity investments.</p>
+        <button class="btn">   
+            <a href="Dashboard.html" style="text-decoration: none;">
+                <div class="no-link">
+               Get Started
+                </div>
+           </a>
+           </button>
+    </div>
+</body>
+</html>

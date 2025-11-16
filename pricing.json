@@ -1,0 +1,7 @@
+{
+  "pricingTiers": [
+    {"price": "₹0", "description": "Free Account Opening"},
+    {"price": "₹0", "description": "Free Equity Delivery"},
+    {"price": "₹20", "description": "Intraday and F&O"}
+  ]
+}
